@@ -1,0 +1,25 @@
+
+{
+  "name": "Neutralinojs Linux Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.makefile-tools"
+      ],
+      "settings": {
+        "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+        "cmake.generator": "Ninja"
+      }
+    }
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+}
