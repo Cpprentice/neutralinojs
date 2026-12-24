@@ -11,8 +11,6 @@ on:
         type: string
         required: false
         description: "Version number, e.g., 4.2.0"
-  schedule:
-    - cron: 0 0 * * *
 
 env:
   VERSION: ${{inputs.version || 'nightly'}}
