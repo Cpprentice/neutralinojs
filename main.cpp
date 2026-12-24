@@ -8,6 +8,7 @@
 #include <websocketpp/error.hpp>
 #endif
 
+#include "lib/asio/include/asio.hpp"
 #include "lib/json/json.hpp"
 #include "lib/easylogging/easylogging++.h"
 #include "lib/filedialogs/portable-file-dialogs.h"
@@ -233,6 +234,31 @@ void __initExtra() {
     }
 }
 
+bool __acquireLock() {
+    const int lockingPort = 54321;
+    static asio::io_context io_context;
+    static asio::ip::udp::socket socket(io_context);
+
+    try
+    {
+        socket.open(asio::ip::udp::v4());
+        socket.bind(
+            asio::ip::udp::endpoint(
+                asio::ip::udp::v4(),
+                lockingPort
+            )
+        );
+    }
+    catch (const asio::system_error& e)
+    {
+        pfd::button button = pfd::message("Error", "Only one instance allowed!\nPlease close the existing process first.", pfd::choice::ok, pfd::icon::error).result();
+        app::exit(-42);
+        return false;
+    }
+    return true;
+}
+
+
 #if defined(_WIN32)
 void __attachConsole() {
     FILE* fp;
@@ -268,6 +294,10 @@ int main(int argc, char ** argv)
     __registerCleanupHandlers();
     __startServerAsync();
     __configureLogger();
+
+    if (!__acquireLock()) {
+        return -42;
+    };
     __initExtra();
     __startApp();
     return 0;
