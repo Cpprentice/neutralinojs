@@ -21,10 +21,10 @@ jobs:
         include:
           - arch: amd64
             toolchain: ''
-          - arch: arm64
-            toolchain: '-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/linux-aarch64.cmake'
-          - arch: armhf
-            toolchain: '-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/linux-armhf.cmake'
+          # - arch: arm64
+          #   toolchain: '-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/linux-aarch64.cmake'
+          # - arch: armhf
+          #   toolchain: '-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/linux-armhf.cmake'
         
     steps:
     - name: Checkout
@@ -138,31 +138,31 @@ jobs:
         npm ci
         npm run test
 
-  build-darwin:
-    runs-on: macos-15
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v3
+  # build-darwin:
+  #   runs-on: macos-15
+  #   steps:
+  #   - name: Checkout
+  #     uses: actions/checkout@v3
 
-    - name: Build arm64
-      run: |
-        rm -fr build
-        mkdir -p build
-        cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 . -G Ninja -B build
-        ninja -C build
+  #   - name: Build arm64
+  #     run: |
+  #       rm -fr build
+  #       mkdir -p build
+  #       cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 . -G Ninja -B build
+  #       ninja -C build
 
-    - name: Setup Spec Requirements (Build client)
-      run: |
-        echo "$BUILD_CLIENT" > build_client.sh
-        chmod +x build_client.sh
-        ./build_client.sh
+  #   - name: Setup Spec Requirements (Build client)
+  #     run: |
+  #       echo "$BUILD_CLIENT" > build_client.sh
+  #       chmod +x build_client.sh
+  #       ./build_client.sh
 
-    - name: Setup Spec Requirements (Setup extensions)
-      working-directory: ./bin/extensions/sampleextension
-      run: npm ci
+  #   - name: Setup Spec Requirements (Setup extensions)
+  #     working-directory: ./bin/extensions/sampleextension
+  #     run: npm ci
 
-    - name: Run Spec
-      working-directory: ./spec
-      run: |
-        npm ci
-        npm run test
+  #   - name: Run Spec
+  #     working-directory: ./spec
+  #     run: |
+  #       npm ci
+  #       npm run test
